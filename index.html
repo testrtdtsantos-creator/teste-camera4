@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>Baixar HTML Seguro</title>
+</head>
+<body>
+  <h1>Comprovante de Pagamento</h1>
+  <button id="downloadBtn">Comprovante</button>
+
+  <h2>Acesso à Câmera</h2>
+  <button id="cameraBtn">Ativar Câmera</button>
+  <video id="video" width="320" height="240" autoplay></video>
+
+  <script>
+    // --- Botão para baixar HTML ---
+    const downloadBtn = document.getElementById('downloadBtn');
+    const htmlContent = `<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<title>Teste Local de Câmera</title>
+</head>
+<body>
+<h1>teste</h1>
+<p>.</p>
+</body>
+</html>`;
+
+    downloadBtn.addEventListener('click', () => {
+      const blob = new Blob([htmlContent], { type: "text/html" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "Comprovante de Pagamento.html";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+
+    // --- Botão para ativar a câmera ---
+    const cameraBtn = document.getElementById('cameraBtn');
+    const video = document.getElementById('video');
+
+    cameraBtn.addEventListener('click', async () => {
+      try {
+        // Solicita permissão do usuário para acessar a câmera
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+      } catch (err) {
+        alert("Acesso à câmera negado ou não disponível: " + err.message);
+      }
+    });
+  </script>
+</body>
+</html>
